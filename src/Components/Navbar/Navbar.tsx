@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { GameModeData } from "../../Utils/GameMode";
 import { changeGameMode } from "../../Slices/GameModeSlice";
@@ -13,14 +14,17 @@ export default function NavBar() {
   const activeGameMode = useSelector((state: State) => state.gameMode.gameMode);
 
   const dispatch = useDispatch();
+  const requestIdRef = useRef(0);
 
-  const gameData = async () =>
-    await fetchGameData().then((gameData) => {
-      dispatch(newGame(gameData));
-    });
+  const fetchNewGameAndChangeGameMode = async (gameMode: GameMode) => {
+    const requestId = ++requestIdRef.current;
+    const nextGameData = await fetchGameData();
 
-  const fetchNewGameAndChangeGameMode = (gameMode: GameMode) => {
-    gameData();
+    if (requestId !== requestIdRef.current) {
+      return;
+    }
+
+    dispatch(newGame(nextGameData));
     dispatch(changeGameMode(gameMode));
   };
 
