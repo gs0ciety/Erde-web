@@ -20,8 +20,8 @@ To run this project on your local machine, follow these steps:
 1. Ensure **Node.js** and **npm** are installed. Download from [https://nodejs.org/](https://nodejs.org/).
 2. Clone this repository:
     ```bash
-    git clone https://github.com/your-username/erde-frontend
-    cd erde-frontend
+    git clone https://github.com/gs0ciety/Erde-web.git
+    cd Erde-web
     ```
 3. Install dependencies:
     ```bash
