@@ -1,46 +1,50 @@
-# Erde - Geography Game Frontend
+# Erde — Geography Quiz Frontend
 
-## Project Description
+**Erde** is an interactive geography quiz web app built with React, TypeScript, and Vite under **gs0ciety**.
 
-**Erde** is a geography-based educational game that helps users learn about countries, capitals, flags, and shapes through interactive game modes. Built with **React, TypeScript, and Vite**, it delivers a fast and engaging learning experience.
+🔗 **Live App:** [Play Erde](https://www.gsociety.com.ar/erde/)
 
-🔗 **Live Demo:** [Play Erde](https://www.gsociety.com.ar/erde/)
+## Game Modes
 
-## Technologies Used
+- **Capital** — Guess the capital of the given country.
+- **Flag** — Identify the country from its flag.
+- **Shape** — Identify the country from its silhouette.
+- **Name** — Match the country name to its flag/options.
 
-- **React + TypeScript:** Ensures a scalable and maintainable codebase with static typing and reusable components.  
-- **Vite:** Provides ultra-fast development and build times, optimizing the frontend workflow.  
-- **Redux Toolkit:** Manages global state efficiently, keeping the game logic structured and predictable.  
-- **CSS (or Tailwind, if applicable):** Implements a clean and responsive UI for an engaging user experience.  
+## Tech Stack
 
-## How to Run Locally
+- **React 18 + TypeScript**
+- **Vite** (dev server & production bundler)
+- **Redux Toolkit** (game mode, question state, and victory feedback)
+- **Lottie & use-sound** (win animation & audio feedback)
+- **Plain CSS** (responsive layout)
 
-To run this project on your local machine, follow these steps:
+## Backend & Assets
 
-1. Ensure **Node.js** and **npm** are installed. Download from [https://nodejs.org/](https://nodejs.org/).
-2. Clone this repository:
-    ```bash
-    git clone https://github.com/gs0ciety/Erde-web.git
-    cd Erde-web
-    ```
-3. Install dependencies:
-    ```bash
-    npm install
-    ```
-4. Start the development server:
-    ```bash
-    npm run dev
-    ```
-5. Open `http://localhost:5173` in your browser to start playing.
+This repository contains only the frontend. It fetches questions and country data from [`gs0ciety/erde-backend`](https://github.com/gs0ciety/erde-backend) (`https://erde.gsociety.com.ar/game`, configured in `src/Utils/APIUtils.tsx`).
 
----
+## Running Locally
 
-## Why This Project Matters
+1. Ensure **Node.js** (v22+) and **npm** are installed.
+2. Clone and install dependencies:
+   ```bash
+   git clone https://github.com/gs0ciety/Erde-web.git
+   cd Erde-web
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-🚀 **What this project showcases:**
-- Expertise in **React & TypeScript** to build scalable, type-safe web applications.  
-- Strong knowledge of **modern frontend tooling** (Vite, Redux Toolkit).  
-- Ability to create **interactive and engaging user experiences**.  
-- Clean, maintainable, and performant code following best practices.  
+## Available Scripts
 
-This project is an example of a well-structured and maintainable frontend application, demonstrating skills in building modern, interactive web applications.
+- `npm run dev` — Start Vite dev server (`--host`).
+- `npm run lint` — Run ESLint (`--max-warnings 0`).
+- `npm run build` — Type-check (`tsc`) and build production bundle to `dist/`.
+- `npm run preview` — Preview the production build locally.
+
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`): runs `npm ci`, `npm run lint`, and `npm run build` on pull requests and pushes to `main`.
+- **Deploy** (`.github/workflows/deploy.yml`): builds and deploys `dist/` to `https://www.gsociety.com.ar/erde/` on pushes to `main`.
